@@ -1,25 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="t d">
-<title id="t">Neuron capability runtime hosting boundaries</title><desc id="d">The Neuron project runtime schedules capability invocations through separate hosting boundaries: native process workers and WebAssembly WASI modules. Capability contracts keep the Assembly independent of the implementation host.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111722"/><stop offset="1" stop-color="#242C3B"/></linearGradient><linearGradient id="silver" x2="1" y2="1"><stop stop-color="#A4B8CC"/><stop offset=".45" stop-color="#F5F8FC"/><stop offset="1" stop-color="#9DB4CB"/></linearGradient></defs>
-<rect width="1200" height="450" rx="22" fill="url(#bg)" stroke="#71849A"/>
-<text x="38" y="44" fill="#C2D0DF" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">CAPABILITY RUNTIME HOSTING</text>
-<rect x="392" y="70" width="416" height="90" rx="12" fill="#212730" stroke="url(#silver)" stroke-width="2"/>
-<text x="600" y="108" fill="#F5F8FC" font-family="Arial" font-size="22" font-weight="700" text-anchor="middle">Neuron Project Runtime</text>
-<text x="600" y="134" fill="#B9C7D8" font-family="Arial" font-size="12" text-anchor="middle">N.O.R.E. plans and schedules capability execution</text>
-<path d="M600 160V190H300V225M600 190H900V225" fill="none" stroke="#85B6D8" stroke-width="2"/>
-<path d="M600 160V190H300V225M600 190H900V225" fill="none" stroke="#F5F6F8" stroke-width="3" stroke-dasharray="8 190"><animate attributeName="stroke-dashoffset" values="198;-198" dur="4.6s" repeatCount="indefinite"/></path>
-<rect x="58" y="225" width="484" height="164" rx="12" fill="#142538" stroke="#6D9BC4" stroke-width="1.8"/>
-<rect x="658" y="225" width="484" height="164" rx="12" fill="#142F30" stroke="#5FC7B4" stroke-width="1.8"/>
-<g font-family="Arial">
-<text x="86" y="264" fill="#F5F8FC" font-size="20" font-weight="700">Process runtime</text>
-<text x="86" y="292" fill="#B9C3CF" font-size="13">Native executable hosted as an OS process</text>
-<rect x="86" y="316" width="428" height="48" rx="7" fill="#202730" stroke="#596573"/>
-<text x="104" y="345" fill="#E0E5EB" font-family="monospace" font-size="12">stdin / stdout · JSON protocol</text>
-<text x="686" y="264" fill="#F5F8FC" font-size="20" font-weight="700">WebAssembly runtime</text>
-<text x="686" y="292" fill="#B9C3CF" font-size="13">WASM module hosted in a WASI environment</text>
-<rect x="686" y="316" width="428" height="48" rx="7" fill="#202730" stroke="#596573"/>
-<text x="704" y="345" fill="#E0E5EB" font-family="monospace" font-size="12">wasm32-wasi · isolated module</text>
-</g>
-<text x="600" y="425" fill="#9DB0C5" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="1.2">SAME CAPABILITY CONTRACT · DISTINCT EXECUTION HOSTS</text>
-<style>@media(prefers-reduced-motion:reduce){path animate{display:none}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="t d">
+<title id="t">Neuron capability runtime hosting boundaries</title>
+<desc id="d">N.O.R.E. dispatches capability work through either a native process host using the Neuron JSON protocol or a WebAssembly module running under WASI.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090E15"/><stop offset="1" stop-color="#101D2B"/></linearGradient>
+  <style>
+    .eyebrow{font:700 11px Arial;letter-spacing:2px;fill:#91A6BB}
+    .heading{font:700 21px Arial;fill:#F5F8FC}
+    .body{font:13px Arial;fill:#AAB9C9}
+    .mono{font:12px monospace;fill:#DBE8F4}
+    .edge{fill:none;stroke:#91A6BB;stroke-width:2.2;stroke-linecap:round}
+    .flow{fill:none;stroke:#E9F6FF;stroke-width:3;stroke-dasharray:5 145;animation:flow 4.2s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-300}}
+    @media(prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+</defs>
+<rect width="1280" height="470" rx="22" fill="url(#bg)" stroke="#293B4E"/>
+<text x="40" y="42" class="eyebrow">EXECUTION BOUNDARIES / CAPABILITY RUNTIME HOSTS</text>
+<rect x="390" y="78" width="500" height="106" rx="14" fill="#172432" stroke="#4C6985" stroke-width="1.6"/>
+<rect x="390" y="78" width="5" height="106" rx="2" fill="#5BB9FF"/>
+<text x="640" y="119" class="heading" text-anchor="middle">N.O.R.E. dispatch</text>
+<text x="640" y="148" class="body" text-anchor="middle">Schedules a capability invocation through its selected host</text>
+<path d="M640 184V228H332V260M640 228H948V260" class="edge"/>
+<path d="M640 184V228H332V260M640 228H948V260" class="flow"/>
+<rect x="70" y="260" width="524" height="160" rx="14" fill="#101F2D" stroke="#3C8CC4" stroke-width="1.7"/>
+<rect x="70" y="260" width="524" height="5" rx="2" fill="#5BB9FF"/>
+<text x="102" y="303" class="eyebrow" fill="#79C9FF">HOST A / NATIVE PROCESS</text>
+<text x="102" y="338" class="heading">Process runtime</text>
+<text x="102" y="365" class="body">An external executable managed as an operating-system process.</text>
+<rect x="102" y="382" width="456" height="25" rx="6" fill="#172C3E" stroke="#315D7C"/>
+<text x="330" y="399" class="mono" text-anchor="middle">neuron/capability-runtime-v1-json</text>
+<rect x="686" y="260" width="524" height="160" rx="14" fill="#102622" stroke="#2F9B83" stroke-width="1.7"/>
+<rect x="686" y="260" width="524" height="5" rx="2" fill="#39D6B5"/>
+<text x="718" y="303" class="eyebrow" fill="#71E4C9">HOST B / WEBASSEMBLY</text>
+<text x="718" y="338" class="heading">WASI module</text>
+<text x="718" y="365" class="body">A compiled module hosted inside the embedded WebAssembly runtime.</text>
+<rect x="718" y="382" width="456" height="25" rx="6" fill="#15342F" stroke="#2D7568"/>
+<text x="946" y="399" class="mono" text-anchor="middle">wasm32-wasi · isolated module</text>
+<text x="640" y="448" class="eyebrow" text-anchor="middle">SAME CAPABILITY CONTRACT / DISTINCT EXECUTION HOSTS</text>
 </svg>
