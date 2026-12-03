@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="66" viewBox="0 0 290 66" role="img" aria-labelledby="t d"><title id="t">Documentation</title><desc id="d">Open documentation.</desc><defs><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#F0F3F7"/><stop offset=".5" stop-color="#778392"/><stop offset="1" stop-color="#D8DEE6"/></linearGradient><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#252B34"/><stop offset="1" stop-color="#11161D"/></linearGradient></defs><rect x="1" y="1" width="288" height="64" rx="9" fill="url(#fill)" stroke="url(#edge)" stroke-width="2"/><path d="M19 17H26V49H19Z" rx="3" fill="#DDE2E9"/><text x="145" y="40" fill="#F0F3F6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">DOCUMENTATION</text><path d="M263 26L273 33L263 40" fill="none" stroke="#D5DCE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="68" viewBox="0 0 290 68" role="img" aria-labelledby="t d">
+<title id="t">Documentation</title><desc id="d">Open Neuron documentation.</desc>
+<rect x="1" y="1" width="288" height="66" rx="10" fill="#101821" stroke="#34485C" stroke-width="1.5"/>
+<rect x="1" y="1" width="4" height="66" rx="2" fill="#68C9F2"/>
+<rect x="17" y="11" width="50" height="46" rx="8" fill="#182633" stroke="#68C9F2" stroke-opacity=".65"/>
+<g><path d="M14 21Q23 18 32 24Q41 18 50 21V43Q41 40 32 46Q23 40 14 43Z" fill="none" stroke="#C6F0FF" stroke-width="2"/><path d="M32 24V46" stroke="#C6F0FF" stroke-width="2"/></g>
+<text x="84" y="40" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.15" fill="#F0F5FA">DOCUMENTATION</text>
+<path d="M260 26L269 34L260 42" fill="none" stroke="#68C9F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
