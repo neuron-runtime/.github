@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="t d">
 <title id="t">Neuron capability runtime hosting boundaries</title><desc id="d">The Neuron project runtime schedules capability invocations through separate hosting boundaries: native process workers and WebAssembly WASI modules. Capability contracts keep the Assembly independent of the implementation host.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090C11"/><stop offset="1" stop-color="#171C23"/></linearGradient><linearGradient id="silver" x2="1" y2="1"><stop stop-color="#687483"/><stop offset=".45" stop-color="#F2F4F7"/><stop offset="1" stop-color="#7A8695"/></linearGradient></defs>
-<rect width="1200" height="450" rx="22" fill="url(#bg)" stroke="#58616D"/>
-<text x="38" y="44" fill="#AFBAC7" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">CAPABILITY RUNTIME HOSTING</text>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111722"/><stop offset="1" stop-color="#242C3B"/></linearGradient><linearGradient id="silver" x2="1" y2="1"><stop stop-color="#A4B8CC"/><stop offset=".45" stop-color="#F5F8FC"/><stop offset="1" stop-color="#9DB4CB"/></linearGradient></defs>
+<rect width="1200" height="450" rx="22" fill="url(#bg)" stroke="#71849A"/>
+<text x="38" y="44" fill="#C2D0DF" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">CAPABILITY RUNTIME HOSTING</text>
 <rect x="392" y="70" width="416" height="90" rx="12" fill="#212730" stroke="url(#silver)" stroke-width="2"/>
-<text x="600" y="108" fill="#F2F4F7" font-family="Arial" font-size="22" font-weight="700" text-anchor="middle">Neuron Project Runtime</text>
-<text x="600" y="134" fill="#AEB8C4" font-family="Arial" font-size="12" text-anchor="middle">N.O.R.E. plans and schedules capability execution</text>
-<path d="M600 160V190H300V225M600 190H900V225" fill="none" stroke="#BEC7D1" stroke-width="2"/>
+<text x="600" y="108" fill="#F5F8FC" font-family="Arial" font-size="22" font-weight="700" text-anchor="middle">Neuron Project Runtime</text>
+<text x="600" y="134" fill="#B9C7D8" font-family="Arial" font-size="12" text-anchor="middle">N.O.R.E. plans and schedules capability execution</text>
+<path d="M600 160V190H300V225M600 190H900V225" fill="none" stroke="#85B6D8" stroke-width="2"/>
 <path d="M600 160V190H300V225M600 190H900V225" fill="none" stroke="#F5F6F8" stroke-width="3" stroke-dasharray="8 190"><animate attributeName="stroke-dashoffset" values="198;-198" dur="4.6s" repeatCount="indefinite"/></path>
-<rect x="58" y="225" width="484" height="164" rx="12" fill="#111820" stroke="#7E8998" stroke-width="1.5"/>
-<rect x="658" y="225" width="484" height="164" rx="12" fill="#111820" stroke="#7E8998" stroke-width="1.5"/>
+<rect x="58" y="225" width="484" height="164" rx="12" fill="#142538" stroke="#6D9BC4" stroke-width="1.8"/>
+<rect x="658" y="225" width="484" height="164" rx="12" fill="#142F30" stroke="#5FC7B4" stroke-width="1.8"/>
 <g font-family="Arial">
-<text x="86" y="264" fill="#F0F3F6" font-size="20" font-weight="700">Process runtime</text>
+<text x="86" y="264" fill="#F5F8FC" font-size="20" font-weight="700">Process runtime</text>
 <text x="86" y="292" fill="#B9C3CF" font-size="13">Native executable hosted as an OS process</text>
 <rect x="86" y="316" width="428" height="48" rx="7" fill="#202730" stroke="#596573"/>
 <text x="104" y="345" fill="#E0E5EB" font-family="monospace" font-size="12">stdin / stdout · JSON protocol</text>
-<text x="686" y="264" fill="#F0F3F6" font-size="20" font-weight="700">WebAssembly runtime</text>
+<text x="686" y="264" fill="#F5F8FC" font-size="20" font-weight="700">WebAssembly runtime</text>
 <text x="686" y="292" fill="#B9C3CF" font-size="13">WASM module hosted in a WASI environment</text>
 <rect x="686" y="316" width="428" height="48" rx="7" fill="#202730" stroke="#596573"/>
 <text x="704" y="345" fill="#E0E5EB" font-family="monospace" font-size="12">wasm32-wasi · isolated module</text>
 </g>
-<text x="600" y="425" fill="#7F8A98" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="1.2">SAME CAPABILITY CONTRACT · DISTINCT EXECUTION HOSTS</text>
+<text x="600" y="425" fill="#9DB0C5" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="1.2">SAME CAPABILITY CONTRACT · DISTINCT EXECUTION HOSTS</text>
 <style>@media(prefers-reduced-motion:reduce){path animate{display:none}}</style>
 </svg>
