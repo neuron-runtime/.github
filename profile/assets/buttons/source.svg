@@ -1,9 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="68" viewBox="0 0 290 68" role="img" aria-labelledby="t d">
-<title id="t">Source</title><desc id="d">Open Neuron source.</desc>
-<rect x="1" y="1" width="288" height="66" rx="10" fill="#101821" stroke="#34485C" stroke-width="1.5"/>
-<rect x="1" y="1" width="4" height="66" rx="2" fill="#5BB9FF"/>
-<rect x="17" y="11" width="50" height="46" rx="8" fill="#182633" stroke="#5BB9FF" stroke-opacity=".65"/>
-<g><path d="M21 24L12 32L21 40M39 24L48 32L39 40M33 20L27 44" fill="none" stroke="#BFE6FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="84" y="40" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.15" fill="#F0F5FA">SOURCE CODE</text>
-<path d="M260 26L269 34L260 42" fill="none" stroke="#5BB9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="68" viewBox="0 0 300 68" role="img" aria-labelledby="title desc">
+<title id="title">Source</title>
+<desc id="desc">Open Neuron source.</desc>
+<defs>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#6D7884"/><stop offset=".5" stop-color="#E5EAF0"/><stop offset="1" stop-color="#6D7884"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-300 0;300 0;-300 0" dur="9s" repeatCount="indefinite"/>
+  </linearGradient>
+  <style>
+    .icon{fill:none;stroke:#C9D0D8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    @media(prefers-reduced-motion:reduce){#edge animateTransform{display:none}}
+  </style>
+</defs>
+<rect x="1" y="1" width="298" height="66" rx="8" fill="#0B0E12" stroke="#4B5661" stroke-width="1.2"/>
+<path d="M10 1H290" stroke="url(#edge)" stroke-width="1.6" opacity=".9"/>
+<g class="icon"><path d="M22 23L11 32L22 41M42 23L53 32L42 41M36 19L28 45" /></g>
+<path d="M78 17V51" stroke="#39434D" stroke-width="1"/>
+<text x="96" y="39" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="1.1" fill="#E6EAF0">SOURCE</text>
+<path d="M270 27L278 34L270 41" fill="none" stroke="#AEB8C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
