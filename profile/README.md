@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="52" alt="Source repository" /></a>
-  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="52" alt="Documentation repository" /></a>
-  <a href="https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/GETTING_STARTED.md"><img src="./assets/buttons/quickstart.svg" height="52" alt="Quickstart guide" /></a>
-  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="52" alt="Releases" /></a>
-  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="52" alt="Issues" /></a>
+  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="44" alt="Source repository" /></a>
+  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="44" alt="Documentation repository" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/GETTING_STARTED.md"><img src="./assets/buttons/quickstart.svg" height="44" alt="Quickstart guide" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="44" alt="Releases" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="44" alt="Issues" /></a>
 </p>
 
 <h3 align="center">Build. Connect. Run.</h3>
@@ -208,10 +208,10 @@ Neuron is under active development. The core model for authoring, manifest valid
 The public surface continues to evolve. Waiting and signal resume are feature gated. Container and remote hosting remain planned. Check the source repository and release notes for the current state of each capability.
 
 <p align="center">
-  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="52" alt="Source repository" /></a>
-  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="52" alt="Documentation repository" /></a>
-  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="52" alt="Releases" /></a>
-  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="52" alt="Issues" /></a>
+  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="44" alt="Source repository" /></a>
+  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="44" alt="Documentation repository" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="44" alt="Releases" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="44" alt="Issues" /></a>
 </p>
 
 <p align="center">
