@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2204" height="725" viewBox="0 0 2204 725" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="725" viewBox="0 0 2172 725" role="img" aria-labelledby="title desc">
 <title id="title">Neuron</title>
 <desc id="desc">The exact Neuron organization brand artwork, retaining its original angular symbol and NEURON wordmark while animating a monochrome silver gradient through the original logo silhouette.</desc>
 <defs>
-  <linearGradient id="silver" x1="0" y1="0" x2="2204" y2="0" gradientUnits="userSpaceOnUse">
+  <linearGradient id="silver" x1="0" y1="0" x2="2172" y2="0" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#65717F"/>
     <stop offset=".16" stop-color="#F1F4F7"/>
     <stop offset=".32" stop-color="#8A95A4"/>
@@ -10,12 +10,13 @@
     <stop offset=".66" stop-color="#A1ACBA"/>
     <stop offset=".83" stop-color="#E5E9EF"/>
     <stop offset="1" stop-color="#626E7B"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="-2204 0;2204 0;-2204 0" dur="8s" repeatCount="indefinite"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-2172 0;2172 0;-2172 0" dur="8s" repeatCount="indefinite"/>
   </linearGradient>
-  <mask id="originalLogo" x="0" y="0" width="2204" height="725" maskUnits="userSpaceOnUse" style="mask-type:luminance">
-    <image href="../brand.png" x="0" y="0" width="2204" height="725" preserveAspectRatio="none"/>
+  <mask id="originalLogo" x="0" y="0" width="2172" height="725" maskUnits="userSpaceOnUse" style="mask-type:luminance">
+    <image href="../brand.png" x="0" y="0" width="2172" height="725" preserveAspectRatio="none"/>
   </mask>
 </defs>
-<rect width="2204" height="725" fill="#000000"/>
-<rect width="2204" height="725" fill="url(#silver)" mask="url(#originalLogo)"/>
+<style>@media(prefers-reduced-motion:reduce){#silver animateTransform{display:none!important}}</style>
+<rect width="2172" height="725" fill="#000000"/>
+<rect width="2172" height="725" fill="url(#silver)" mask="url(#originalLogo)"/>
 </svg>
