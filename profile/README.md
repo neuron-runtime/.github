@@ -13,7 +13,7 @@
 <h3 align="center">Build. Connect. Run.</h3>
 
 <p align="center">
-  **A runtime for building and operating complex software systems from composable, executable capabilities.**
+  <strong>A runtime for building and operating complex software systems from composable, executable capabilities.</strong>
 </p>
 
 Neuron gives software a common composition model. Capabilities expose executable contracts. Assemblies connect those capabilities through explicit relationships. The runtime operates the resulting system without taking ownership of the business logic inside each capability.
