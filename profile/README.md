@@ -106,17 +106,21 @@ Neuron has one user facing Go CLI, named `neuron`. It builds project sources, co
   <img src="./assets/build-execution.svg" width="100%" alt="Neuron Go CLI build and execution lifecycle, from TypeScript or YAML authoring through manifest, compilation, resolution, version freezing, registration, foreground runtime and synchronous execution." />
 </p>
 
-Clone the repository and run the shipped example:
+Install the Go based `neuron` executable from the [release page](https://github.com/neuron-runtime/neuron/releases), then clone the source repository and prepare its TypeScript SDK dependencies before running the shipped example:
 
 ```bash
 git clone https://github.com/neuron-runtime/neuron.git
-cd neuron/examples/hello
+cd neuron
+pnpm install
+pnpm build:sdk
+cd examples/hello
 neuron
 ```
 
 The bare `neuron` command performs the project build and registration, then starts the foreground project runtime. Keep that terminal open. In another terminal, from the same project directory, execute the Assembly:
 
 ```bash
+cd neuron/examples/hello
 neuron run --params '{"name":"World"}'
 ```
 
