@@ -1,19 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="t d">
-<title id="t">Neuron build and execution pipeline</title><desc id="d">The Go neuron command selects a TypeScript or YAML builder. The TypeScript builder locates and invokes the SDK build executable internally. The shared build pipeline canonicalizes and compiles the manifest, resolves and freezes Capability Runtime versions, registers the Assembly, then starts N.O.R.E. for execution.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111722"/><stop offset="1" stop-color="#242C3B"/></linearGradient><style>.p{fill:#1B2633;stroke:#75879B;stroke-width:1.5}.txt{fill:#E8EEF5;font:13px Arial}.muted{fill:#A6B5C5;font:11px Arial}.edge{fill:none;stroke:#9CB5D0;stroke-width:2.4;stroke-dasharray:7 8;animation:flow 3s linear infinite}.ts{fill:#3178C6}.teal{fill:#5FC7B4}.violet{fill:#B49AFF}@keyframes flow{to{stroke-dashoffset:-56}}@media(prefers-reduced-motion:reduce){.edge{animation:none}}</style></defs>
-<rect width="1200" height="500" rx="22" fill="url(#bg)" stroke="#73849A" stroke-width="2"/><text x="32" y="42" fill="#B8C9DB" font="700 12px Arial" letter-spacing="2">NEURON / ONE PROJECT BUILD PIPELINE</text>
-<rect x="32" y="82" width="190" height="104" rx="10" class="p"/><text x="54" y="119" class="txt" font-weight="700">neuron build</text><text x="54" y="145" class="muted">Go project CLI</text><text x="54" y="165" class="muted">language detection</text>
-<rect x="278" y="82" width="242" height="104" rx="10" class="p"/><text x="302" y="119" class="txt" font-weight="700">Language builder</text><rect x="302" y="137" width="84" height="28" rx="5" class="ts"/><text x="344" y="156" fill="white" font="700 11px Arial" text-anchor="middle">TypeScript</text><rect x="398" y="137" width="90" height="28" rx="5" fill="#536D58"/><text x="443" y="156" fill="white" font="700 11px Arial" text-anchor="middle">YAML</text>
-<rect x="576" y="82" width="260" height="104" rx="10" class="p"/><text x="600" y="119" class="txt" font-weight="700">Canonical manifest</text><text x="600" y="145" class="muted">identity · variables · bindings</text><text x="600" y="165" class="muted">validated and persisted</text>
-<rect x="892" y="82" width="276" height="104" rx="10" class="p"/><text x="916" y="119" class="txt" font-weight="700">Compile and resolve</text><text x="916" y="145" class="muted">module requirements · semver</text><text x="916" y="165" class="muted">freeze exact selected versions</text>
-<path d="M222 134H278M520 134H576M836 134H892" class="edge"/>
-<rect x="278" y="224" width="242" height="84" rx="10" fill="#172C3C" stroke="#4F93C4"/><text x="302" y="258" class="txt" font-weight="700">Internal TypeScript step</text><text x="302" y="282" class="muted">locate SDK builder and invoke</text><text x="302" y="298" class="muted">no separate user command</text>
-<path d="M399 186V224" class="edge"/><path d="M520 266H548V134H576" class="edge"/>
-<rect x="576" y="224" width="260" height="84" rx="10" fill="#1A3333" stroke="#5FC7B4"/><text x="600" y="258" class="txt" font-weight="700">Register with N.O.R.E.</text><text x="600" y="282" class="muted">compiled Assembly + frozen modules</text>
-<path d="M1028 186V266H836" class="edge"/>
-<rect x="892" y="224" width="276" height="84" rx="10" fill="#282440" stroke="#A98DE8"/><text x="916" y="258" class="txt" font-weight="700">Foreground runtime</text><text x="916" y="282" class="muted">$ neuron</text>
-<path d="M836 266H892" class="edge"/>
-<rect x="576" y="356" width="592" height="92" rx="10" fill="#17252F" stroke="#5FC7B4"/><text x="600" y="392" class="txt" font-weight="700">Execute an Assembly</text><text x="600" y="418" class="muted">$ neuron run --params '{...}'   ·   synchronous result to stdout</text>
-<path d="M1030 308V356" class="edge"/>
-<text x="32" y="472" fill="#8796A7" font="10px Arial">TypeScript builder binary is discovered by the Go CLI in node_modules/.bin, then PATH. pnpm install prepares the project dependency.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="t d">
+<title id="t">Neuron Go CLI build and execution lifecycle</title>
+<desc id="d">The Go neuron build command selects a TypeScript or YAML authoring path. For TypeScript it invokes the SDK builder internally. Both paths continue through manifest canonicalization, compilation, runtime resolution, version freezing and registration with N.O.R.E. The foreground command starts the project runtime and neuron run executes an Assembly synchronously.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090E15"/><stop offset="1" stop-color="#101D2B"/></linearGradient>
+  <style>
+    .eyebrow{font:700 11px Arial;letter-spacing:1.7px;fill:#8FA4B8}
+    .heading{font:700 15px Arial;fill:#F3F7FB}
+    .body{font:12px Arial;fill:#AAB9C9}
+    .mono{font:12px monospace;fill:#E5F0F9}
+    .card{fill:#121F2C;stroke:#354B60;stroke-width:1.4}
+    .edge{fill:none;stroke:#8CA5BD;stroke-width:2;stroke-linecap:round}
+    .flow{fill:none;stroke:#EAF7FF;stroke-width:2.8;stroke-dasharray:5 135;animation:flow 4s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-280}}
+    @media(prefers-reduced-motion:reduce){.flow{animation:none}}
+  </style>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#8CA5BD"/></marker>
+</defs>
+<rect width="1280" height="560" rx="22" fill="url(#bg)" stroke="#293B4E"/>
+<text x="38" y="42" class="eyebrow">NEURON / ONE PROJECT BUILD PIPELINE</text>
+<text x="38" y="76" font-family="Arial" font-size="24" font-weight="700" fill="#F5F8FC">One user command. One canonical build path.</text>
+<rect x="38" y="112" width="208" height="106" rx="12" class="card"/>
+<text x="62" y="147" class="eyebrow">ENTRY POINT</text>
+<text x="62" y="180" class="mono" font-size="18">$ neuron build</text>
+<text x="62" y="201" class="body">Go project CLI</text>
+<rect x="290" y="112" width="254" height="106" rx="12" class="card"/>
+<text x="314" y="147" class="eyebrow">AUTHORING SOURCE</text>
+<rect x="314" y="164" width="92" height="34" rx="6" fill="#17344A" stroke="#3E83B6"/>
+<text x="360" y="186" font-family="Arial" font-size="12" font-weight="700" fill="#C7EAFF" text-anchor="middle">TypeScript</text>
+<rect x="420" y="164" width="98" height="34" rx="6" fill="#203044" stroke="#607C99"/>
+<text x="469" y="186" font-family="Arial" font-size="12" font-weight="700" fill="#DCE8F4" text-anchor="middle">YAML</text>
+<rect x="590" y="112" width="280" height="106" rx="12" fill="#112B29" stroke="#328D7D" stroke-width="1.5"/>
+<text x="614" y="147" class="eyebrow" fill="#75DDC6">INTERNAL TYPESCRIPT STEP</text>
+<text x="614" y="176" class="heading">SDK builder invocation</text>
+<text x="614" y="198" class="body">Resolve node_modules/.bin, then PATH</text>
+<rect x="916" y="112" width="326" height="106" rx="12" class="card"/>
+<text x="940" y="147" class="eyebrow">SHARED BUILD PIPELINE</text>
+<text x="940" y="177" class="heading">Canonical Assembly manifest</text>
+<text x="940" y="199" class="body">Identity applied · validated · persisted</text>
+<path d="M246 165H290M544 165H590M870 165H916" class="edge" marker-end="url(#arr)"/>
+<path d="M246 165H290M544 165H590M870 165H916" class="flow"/>
+<text x="478" y="238" class="body" text-anchor="middle">YAML enters the shared pipeline directly</text>
+<path d="M469 218V250H916V218" class="edge" stroke-dasharray="5 5" marker-end="url(#arr)"/>
+<g>
+  <rect x="38" y="282" width="276" height="96" rx="11" class="card"/>
+  <circle cx="64" cy="309" r="12" fill="#1A3C56" stroke="#5BB9FF"/><text x="64" y="313" font-family="Arial" font-size="11" font-weight="700" fill="#DDF2FF" text-anchor="middle">1</text>
+  <text x="88" y="313" class="heading">Compile</text><text x="64" y="343" class="body">Build the canonical representation</text>
+  <rect x="334" y="282" width="276" height="96" rx="11" class="card"/>
+  <circle cx="360" cy="309" r="12" fill="#1A3C56" stroke="#5BB9FF"/><text x="360" y="313" font-family="Arial" font-size="11" font-weight="700" fill="#DDF2FF" text-anchor="middle">2</text>
+  <text x="384" y="313" class="heading">Resolve requirements</text><text x="360" y="343" class="body">Select compatible runtime packages</text>
+  <rect x="630" y="282" width="276" height="96" rx="11" class="card"/>
+  <circle cx="656" cy="309" r="12" fill="#3B3021" stroke="#FFBD69"/><text x="656" y="313" font-family="Arial" font-size="11" font-weight="700" fill="#FFF0D8" text-anchor="middle">3</text>
+  <text x="680" y="313" class="heading">Freeze versions</text><text x="656" y="343" class="body">Persist the exact selected versions</text>
+  <rect x="926" y="282" width="316" height="96" rx="11" fill="#102C28" stroke="#328D7D" stroke-width="1.5"/>
+  <circle cx="952" cy="309" r="12" fill="#123C33" stroke="#39D6B5"/><text x="952" y="313" font-family="Arial" font-size="11" font-weight="700" fill="#D8FFF4" text-anchor="middle">4</text>
+  <text x="976" y="313" class="heading">Register with N.O.R.E.</text><text x="952" y="343" class="body">Publish the compiled Assembly</text>
+</g>
+<path d="M1079 218V254H176V282M314 330H334M610 330H630M906 330H926" class="edge" marker-end="url(#arr)"/>
+<path d="M176 254V282M314 330H334M610 330H630M906 330H926" class="flow"/>
+<rect x="38" y="420" width="576" height="92" rx="12" fill="#13283A" stroke="#3C7EAA"/>
+<text x="64" y="452" class="eyebrow" fill="#7CCAFF">FOREGROUND PROJECT RUNTIME</text>
+<text x="64" y="484" class="mono">$ neuron</text>
+<text x="164" y="484" class="body">Builds, registers, then keeps N.O.R.E. running</text>
+<rect x="640" y="420" width="602" height="92" rx="12" fill="#112B29" stroke="#328D7D"/>
+<text x="666" y="452" class="eyebrow" fill="#75DDC6">SYNCHRONOUS ASSEMBLY EXECUTION</text>
+<text x="666" y="484" class="mono">$ neuron run --params '{...}'</text>
+<text x="940" y="484" class="body">Result printed to stdout</text>
+<path d="M1084 378V398H326V420M326 466H640" class="edge" marker-end="url(#arr)"/>
+<text x="38" y="540" class="body">TypeScript projects require pnpm install. The SDK builder is an internal step, not a separate developer command.</text>
 </svg>
