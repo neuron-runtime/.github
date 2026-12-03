@@ -17,4 +17,5 @@
 <text x="38" y="370" fill="#ACB7C4" font-family="Arial" font-size="12">Durable mode reconciles ready dispatch intents, elapsed timers and execution deadlines.</text>
 <text x="38" y="396" fill="#83909E" font-family="Arial" font-size="11">Waiting and signal resume are feature gated. Delivery is at least once, not exactly once.</text>
 <text x="1160" y="420" fill="#75818F" text-anchor="end" font-family="Arial" font-size="9" letter-spacing="1.2">SAME LOGICAL OPERATION · NEW ATTEMPT</text>
+<style>@media(prefers-reduced-motion:reduce){animate,animateTransform{display:none!important}}</style>
 </svg>
