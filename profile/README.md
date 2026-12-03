@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD033 MD041 MD026 MD036 -->
+
 <p align="center">
   <img src="./assets/brand.svg" width="100%" alt="Neuron official angular emblem and NEURON wordmark, reproduced from the supplied brand lockup." />
 </p>
