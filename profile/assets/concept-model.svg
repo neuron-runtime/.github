@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="t d">
+<title id="t">Neuron conceptual model</title><desc id="d">The Capability Runtime enables Independent Execution and Assembly. An Assembly composes into a Larger Application. The Neuron Runtime executes independent capabilities and Assemblies.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080A0E"/><stop offset="1" stop-color="#171B22"/></linearGradient>
+<linearGradient id="silver" x2="1" y2="0"><stop stop-color="#687382"/><stop offset=".5" stop-color="#F4F6F9"/><stop offset="1" stop-color="#8994A2"/></linearGradient>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#DCE2E9"/></marker>
+<marker id="arrowDash" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9CA7B5"/></marker>
+</defs>
+<rect width="1200" height="490" rx="22" fill="url(#bg)" stroke="#58616D"/>
+<text x="42" y="48" fill="#AEB8C5" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">THE NEURON MODEL</text>
+<g font-family="Arial">
+<rect x="58" y="100" width="250" height="112" rx="12" fill="#171D26" stroke="url(#silver)" stroke-width="2"/>
+<text x="183" y="145" fill="#F0F3F6" text-anchor="middle" font-size="20" font-weight="700">Capability Runtime</text><text x="183" y="177" fill="#AEB8C5" text-anchor="middle" font-size="12">An executable capability contract</text>
+<rect x="438" y="72" width="285" height="104" rx="12" fill="#171D26" stroke="#B8C1CC" stroke-width="1.5"/>
+<text x="580" y="116" fill="#F0F3F6" text-anchor="middle" font-size="20" font-weight="700">Independent Execution</text><text x="580" y="144" fill="#AEB8C5" text-anchor="middle" font-size="12">One capability running on its own</text>
+<rect x="438" y="246" width="285" height="104" rx="12" fill="#171D26" stroke="#B8C1CC" stroke-width="1.5"/>
+<text x="580" y="290" fill="#F0F3F6" text-anchor="middle" font-size="20" font-weight="700">Assembly</text><text x="580" y="318" fill="#AEB8C5" text-anchor="middle" font-size="12">Explicit composition and relationships</text>
+<rect x="905" y="246" width="238" height="104" rx="12" fill="#20242B" stroke="url(#silver)" stroke-width="2"/>
+<text x="1024" y="290" fill="#F0F3F6" text-anchor="middle" font-size="20" font-weight="700">Larger Application</text><text x="1024" y="318" fill="#AEB8C5" text-anchor="middle" font-size="12">Composed software system</text>
+<rect x="58" y="356" width="250" height="88" rx="12" fill="#20242B" stroke="url(#silver)" stroke-width="2"/>
+<text x="183" y="393" fill="#F0F3F6" text-anchor="middle" font-size="19" font-weight="700">Neuron Runtime</text><text x="183" y="418" fill="#AEB8C5" text-anchor="middle" font-size="11">Execution and lifecycle control</text>
+</g>
+<path d="M308 140H438" fill="none" stroke="#DCE2E9" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M308 173H360V298H438" fill="none" stroke="#DCE2E9" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M723 298H905" fill="none" stroke="#DCE2E9" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="360" y="126" fill="#AEB8C5" font-family="Arial" font-size="11">implements</text>
+<text x="800" y="281" fill="#AEB8C5" font-family="Arial" font-size="11">composes into</text>
+<path d="M308 400H370V124H438" fill="none" stroke="#8F9BAA" stroke-width="1.8" stroke-dasharray="7 7" marker-end="url(#arrowDash)"/>
+<path d="M370 400H402V298H438" fill="none" stroke="#8F9BAA" stroke-width="1.8" stroke-dasharray="7 7" marker-end="url(#arrowDash)"/>
+<text x="390" y="385" fill="#9DA8B6" font-family="Arial" font-size="11">executes</text>
+<path d="M308 140H438" fill="none" stroke="#E9EDF2" stroke-width="3" stroke-dasharray="8 130" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="138;-138" dur="3.8s" repeatCount="indefinite"/></path>
+<path d="M308 173H360V298H438" fill="none" stroke="#E9EDF2" stroke-width="3" stroke-dasharray="8 180" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="188;-188" dur="4.8s" repeatCount="indefinite"/></path>
+<path d="M723 298H905" fill="none" stroke="#E9EDF2" stroke-width="3" stroke-dasharray="8 180" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="188;-188" dur="5.2s" repeatCount="indefinite"/></path>
+<path d="M308 400H370V124H438" fill="none" stroke="#D9E0E8" stroke-width="2.5" stroke-dasharray="5 110" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="115;-115" dur="3.3s" repeatCount="indefinite"/></path>
+<path d="M370 400H402V298H438" fill="none" stroke="#D9E0E8" stroke-width="2.5" stroke-dasharray="5 110" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="115;-115" dur="4.1s" repeatCount="indefinite"/></path>
+<text x="42" y="472" fill="#76818E" font-family="Arial" font-size="10" letter-spacing="1.5">CONCEPTUAL MODEL · NOT A DEPLOYMENT TOPOLOGY</text>
+<style>@media(prefers-reduced-motion:reduce){path animate{display:none}}</style>
+</svg>
