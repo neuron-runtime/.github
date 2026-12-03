@@ -117,7 +117,7 @@ cd examples/hello
 neuron
 ```
 
-The bare `neuron` command performs the project build and registration, then starts the foreground project runtime. Keep that terminal open. In another terminal, from the same project directory, execute the Assembly:
+The bare `neuron` command performs the project build and registration, then starts the foreground project runtime. For TypeScript projects, it discovers and invokes the SDK builder as part of that build pipeline. Keep that terminal open. In another terminal, from the same project directory, execute the Assembly:
 
 ```bash
 cd neuron/examples/hello
@@ -128,33 +128,20 @@ neuron run --params '{"name":"World"}'
 
 Use `neuron build` when the goal is to build and register without leaving the foreground project runtime running.
 
-## TypeScript SDK and its CLI
+## One build command
 
-The TypeScript package is published as `@neuronruntime/sdk`. It provides typed Assembly authoring, capability definitions, expressions, schema builders and manifest generation.
+The Go based `neuron` CLI owns the project build lifecycle. It detects the configured authoring language and selects the corresponding builder. For TypeScript projects, the Go builder locates the SDK build executable in the project's `node_modules/.bin` directory, then falls back to the system `PATH`. It invokes that builder internally and loads the generated manifest.
 
-The package also ships a separate executable named `neuron-sdk`. It is an authoring utility, not the Go project CLI and not a runtime launcher.
+The build package applies the Assembly identity from project configuration, canonicalizes and persists the manifest, then continues through compilation, Capability Runtime resolution, version freezing and registration with N.O.R.E. Developers use `neuron build`; they do not run or manage a separate `neuron-sdk` command.
 
-Its implemented commands are:
-
-```text
-neuron-sdk build
-neuron-sdk version
-neuron-sdk help
-```
-
-The build command accepts `--path` for the project directory, `--entry` for the TypeScript entry file and `--format` for `text` or `json` diagnostics. The default entry is `index.ts`.
+Install the project dependencies before building a TypeScript project:
 
 ```bash
-neuron-sdk build --path ./my-system --entry assembly.ts
+pnpm install
+neuron build
 ```
 
-The SDK CLI evaluates the entry file, reads its default manifest export, validates the manifest shape and writes the canonical JSON snapshot to `.neuron/manifest.json`. Validation occurs before the file is written, so an invalid new manifest does not replace a previous valid snapshot.
-
-<p align="center">
-  <img src="./assets/typescript-sdk-cli.svg" width="100%" alt="Terminal illustration of the implemented neuron-sdk build and version commands, writing a validated manifest to .neuron/manifest.json." />
-</p>
-
-The distinction matters: `neuron-sdk build` creates the TypeScript authoring manifest. The Go `neuron build` command performs the project build and registration pipeline used by N.O.R.E.
+The TypeScript SDK remains the authoring API used in `assembly.ts`. Its build executable is an internal implementation detail of the Go CLI, not another project workflow.
 
 ## Modules and version resolution
 
