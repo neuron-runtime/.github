@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/brand-animated.svg" width="100%" alt="Neuron organization brand, with the original symbol and NEURON wordmark in animated silver gradients." />
+  <img src="./assets/brand.svg" width="100%" alt="Neuron official angular emblem and NEURON wordmark, reproduced from the supplied brand lockup." />
 </p>
 
 <p align="center">
