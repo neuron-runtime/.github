@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="t d">
 <title id="t">Assembly composition and dependency graph</title><desc id="d">A TypeScript Assembly declares capabilities and parameter bindings. Result references derive the dependency graph, allowing two branches to execute in parallel before a downstream capability joins their results.</desc>
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090B10"/><stop offset="1" stop-color="#171B22"/></linearGradient><linearGradient id="silver" x2="1" y2="0"><stop stop-color="#737E8C"/><stop offset=".48" stop-color="#F1F4F7"/><stop offset="1" stop-color="#7F8A98"/></linearGradient></defs>
-<rect width="1200" height="510" rx="22" fill="url(#bg)" stroke="#58616D"/>
-<text x="38" y="44" fill="#AFBAC7" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">ASSEMBLY / COMPOSITION MODEL</text>
-<rect x="34" y="70" width="500" height="390" rx="12" fill="#10151C" stroke="#46515F"/>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111722"/><stop offset="1" stop-color="#242C3B"/></linearGradient><linearGradient id="silver" x2="1" y2="0"><stop stop-color="#6D829B"/><stop offset=".48" stop-color="#F5F8FC"/><stop offset="1" stop-color="#9DB0C5"/></linearGradient></defs>
+<rect width="1200" height="510" rx="22" fill="url(#bg)" stroke="#71849A"/>
+<text x="38" y="44" fill="#C2D0DF" font-family="Arial" font-size="13" font-weight="700" letter-spacing="3">ASSEMBLY / COMPOSITION MODEL</text>
+<rect x="34" y="70" width="500" height="390" rx="12" fill="#10151C" stroke="#52677E"/>
 <rect x="34" y="70" width="500" height="42" rx="12" fill="#202630"/>
 <circle cx="58" cy="91" r="5" fill="#D58D8D"/><circle cx="76" cy="91" r="5" fill="#D8BE85"/><circle cx="94" cy="91" r="5" fill="#8BC9A8"/>
-<text x="119" y="96" fill="#B8C3D0" font-family="monospace" font-size="12">assembly.ts</text>
+<text x="119" y="96" fill="#D5DFEA" font-family="monospace" font-size="12">assembly.ts</text>
 <g font-family="monospace" font-size="14">
-<text x="60" y="157" fill="#8B95A3">01</text><text x="96" y="157" fill="#E1E6EC">const order = Capability(</text><text x="295" y="157" fill="#DCE2E9">"order.load"</text><text x="408" y="157" fill="#E1E6EC">);</text>
-<text x="60" y="190" fill="#8B95A3">02</text><text x="96" y="190" fill="#E1E6EC">const risk = Capability(</text><text x="281" y="190" fill="#DCE2E9">"risk.review"</text><text x="405" y="190" fill="#E1E6EC">);</text>
-<text x="60" y="223" fill="#8B95A3">03</text><text x="96" y="223" fill="#E1E6EC">const stock = Capability(</text><text x="305" y="223" fill="#DCE2E9">"stock.reserve"</text><text x="454" y="223" fill="#E1E6EC">);</text>
-<text x="60" y="274" fill="#8B95A3">04</text><text x="96" y="274" fill="#E1E6EC">Assembly()</text>
-<text x="60" y="307" fill="#8B95A3">05</text><text x="96" y="307" fill="#E1E6EC">  .withParams(input =&gt; order</text>
-<text x="60" y="340" fill="#8B95A3">06</text><text x="96" y="340" fill="#E1E6EC">    .bind(risk.withParams(order.result))</text>
-<text x="60" y="373" fill="#8B95A3">07</text><text x="96" y="373" fill="#E1E6EC">    .bind(stock.withParams(order.result)))</text>
-<text x="60" y="406" fill="#8B95A3">08</text><text x="96" y="406" fill="#E1E6EC">  .toManifest();</text>
+<text x="60" y="157" fill="#8B95A3">01</text><text x="96" y="157" fill="#E3EBF5">const order = Capability(</text><text x="295" y="157" fill="#DCE2E9">"order.load"</text><text x="408" y="157" fill="#E3EBF5">);</text>
+<text x="60" y="190" fill="#8B95A3">02</text><text x="96" y="190" fill="#E3EBF5">const risk = Capability(</text><text x="281" y="190" fill="#DCE2E9">"risk.review"</text><text x="405" y="190" fill="#E3EBF5">);</text>
+<text x="60" y="223" fill="#8B95A3">03</text><text x="96" y="223" fill="#E3EBF5">const stock = Capability(</text><text x="305" y="223" fill="#DCE2E9">"stock.reserve"</text><text x="454" y="223" fill="#E3EBF5">);</text>
+<text x="60" y="274" fill="#8B95A3">04</text><text x="96" y="274" fill="#E3EBF5">Assembly()</text>
+<text x="60" y="307" fill="#8B95A3">05</text><text x="96" y="307" fill="#E3EBF5">  .withParams(input =&gt; order</text>
+<text x="60" y="340" fill="#8B95A3">06</text><text x="96" y="340" fill="#E3EBF5">    .bind(risk.withParams(order.result))</text>
+<text x="60" y="373" fill="#8B95A3">07</text><text x="96" y="373" fill="#E3EBF5">    .bind(stock.withParams(order.result)))</text>
+<text x="60" y="406" fill="#8B95A3">08</text><text x="96" y="406" fill="#E3EBF5">  .toManifest();</text>
 </g>
-<rect x="566" y="70" width="600" height="390" rx="12" fill="#10151C" stroke="#46515F"/>
-<text x="592" y="104" fill="#AEB8C5" font-family="Arial" font-size="11" font-weight="700" letter-spacing="1.5">DEPENDENCIES DERIVED FROM RESULT REFERENCES</text>
+<rect x="566" y="70" width="600" height="390" rx="12" fill="#10151C" stroke="#52677E"/>
+<text x="592" y="104" fill="#B9C7D8" font-family="Arial" font-size="11" font-weight="700" letter-spacing="1.5">DEPENDENCIES DERIVED FROM RESULT REFERENCES</text>
 <g font-family="Arial" text-anchor="middle">
 <rect x="598" y="205" width="128" height="66" rx="9" fill="#202630" stroke="url(#silver)" stroke-width="1.5"/>
-<text x="662" y="233" fill="#F1F4F7" font-size="15" font-weight="700">order.load</text><text x="662" y="253" fill="#AEB8C5" font-size="10">source</text>
-<rect x="814" y="145" width="138" height="62" rx="9" fill="#1D222A" stroke="#C4CCD5"/>
-<text x="883" y="172" fill="#E8EDF2" font-size="14" font-weight="700">risk.review</text><text x="883" y="190" fill="#AEB8C5" font-size="10">parallel branch A</text>
-<rect x="814" y="268" width="138" height="62" rx="9" fill="#1D222A" stroke="#C4CCD5"/>
-<text x="883" y="295" fill="#E8EDF2" font-size="14" font-weight="700">stock.reserve</text><text x="883" y="313" fill="#AEB8C5" font-size="10">parallel branch B</text>
+<text x="662" y="233" fill="#F5F8FC" font-size="15" font-weight="700">order.load</text><text x="662" y="253" fill="#B9C7D8" font-size="10">source</text>
+<rect x="814" y="145" width="138" height="62" rx="9" fill="#1D222A" stroke="#A98DE8"/>
+<text x="883" y="172" fill="#E8EDF2" font-size="14" font-weight="700">risk.review</text><text x="883" y="190" fill="#B9C7D8" font-size="10">parallel branch A</text>
+<rect x="814" y="268" width="138" height="62" rx="9" fill="#1D222A" stroke="#A98DE8"/>
+<text x="883" y="295" fill="#E8EDF2" font-size="14" font-weight="700">stock.reserve</text><text x="883" y="313" fill="#B9C7D8" font-size="10">parallel branch B</text>
 <rect x="1030" y="205" width="112" height="66" rx="9" fill="#24282F" stroke="url(#silver)" stroke-width="1.5"/>
-<text x="1086" y="233" fill="#F1F4F7" font-size="13" font-weight="700">dispatch</text><text x="1086" y="253" fill="#AEB8C5" font-size="10">joined input</text>
+<text x="1086" y="233" fill="#F5F8FC" font-size="13" font-weight="700">dispatch</text><text x="1086" y="253" fill="#B9C7D8" font-size="10">joined input</text>
 </g>
-<path d="M726 238H768V176H814M768 238V299H814" fill="none" stroke="#BBC4CF" stroke-width="2"/>
-<path d="M952 176H990V238H1030M952 299H990V238" fill="none" stroke="#BBC4CF" stroke-width="2"/>
+<path d="M726 238H768V176H814M768 238V299H814" fill="none" stroke="#85B6D8" stroke-width="2"/>
+<path d="M952 176H990V238H1030M952 299H990V238" fill="none" stroke="#85B6D8" stroke-width="2"/>
 <path d="M726 238H768V176H814M768 238V299H814" fill="none" stroke="#F4F6F8" stroke-width="3" stroke-dasharray="7 130" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="138;-138" dur="4s" repeatCount="indefinite"/></path>
 <path d="M952 176H990V238H1030M952 299H990V238" fill="none" stroke="#F4F6F8" stroke-width="3" stroke-dasharray="7 130" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="138;-138" dur="4.8s" repeatCount="indefinite"/></path>
 <text x="775" y="132" fill="#97A2B0" font-family="Arial" font-size="10">fan out</text>
 <text x="975" y="322" fill="#97A2B0" font-family="Arial" font-size="10">fan in</text>
-<text x="592" y="398" fill="#7E8997" font-family="Arial" font-size="10">The same source result enables independent branches.</text>
-<text x="592" y="420" fill="#7E8997" font-family="Arial" font-size="10">A consumer of both outputs creates the join.</text>
+<text x="592" y="398" fill="#9DB0C5" font-family="Arial" font-size="10">The same source result enables independent branches.</text>
+<text x="592" y="420" fill="#9DB0C5" font-family="Arial" font-size="10">A consumer of both outputs creates the join.</text>
 <style>@media(prefers-reduced-motion:reduce){path animate{display:none}}</style>
 </svg>
