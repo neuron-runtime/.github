@@ -47,8 +47,8 @@
 <text x="913" y="335" font-family="Arial" font-size="15" font-weight="700" fill="#F0F3F6" text-anchor="middle">stock.reserve</text>
 <text x="913" y="357" class="muted" text-anchor="middle">independent branch</text>
 
-<rect x="1084" y="213" width="154" height="82" rx="9" fill="#19151F" stroke="#846F9F" stroke-width="1.7"/>
-<text x="1161" y="247" font-family="Arial" font-size="15" font-weight="700" fill="#F1ECF6" text-anchor="middle">dispatch</text>
+<rect x="1084" y="213" width="154" height="82" rx="9" class="node"/>
+<text x="1161" y="247" font-family="Arial" font-size="15" font-weight="700" fill="#F0F3F6" text-anchor="middle">dispatch</text>
 <text x="1161" y="272" class="muted" text-anchor="middle">join both results</text>
 
 <path d="M738 254H783V168H836M783 254V340H836M990 168H1038V254H1084M990 340H1038V254" class="edge" marker-end="url(#arrow)"/>
