@@ -1,49 +1,219 @@
-# Neuron
+<!-- markdownlint-disable MD033 MD041 MD026 MD036 -->
 
-![Neuron logo](https://raw.githubusercontent.com/neuron-runtime/.github/main/profile/brand.png)
+<p align="center">
+  <img src="./assets/brand.svg" width="100%" alt="Neuron official angular emblem and NEURON wordmark, reproduced from the supplied brand lockup." />
+</p>
 
-### Build. Connect. Run.
+<p align="center">
+  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="44" alt="Source repository" /></a>
+  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="44" alt="Documentation repository" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/GETTING_STARTED.md"><img src="./assets/buttons/quickstart.svg" height="44" alt="Quickstart guide" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="44" alt="Releases" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="44" alt="Issues" /></a>
+</p>
 
-**Neuron is an open-source platform for running software independently and composing it into larger applications.**
+<h3 align="center">Build. Connect. Run.</h3>
 
-It is designed to make software reusable across different programming languages and execution environments.
+<p align="center">
+  <strong>A runtime for building and operating complex software systems from composable, executable capabilities.</strong>
+</p>
 
-> Neuron is under active development.
+Neuron gives software a common composition model. Capabilities expose executable contracts. Assemblies connect those capabilities through explicit relationships. The runtime operates the resulting system without taking ownership of the business logic inside each capability.
 
----
+A capability can be implemented in a different language or execution environment from the Assembly that uses it. That separation lets teams compose software without forcing every implementation into one framework, process or technology stack.
 
-## The Idea
+## The model
 
-Software components should be useful on their own and composable into larger systems. Neuron provides a common execution model for both.
+### Capability
 
-```mermaid
-flowchart TD
-    A["Capability Runtime"]
-    A --> B["Independent Execution"]
-    A --> C["Assembly"]
-    C --> D["Larger Application"]
+A Capability is an executable unit with a declared contract. It defines the parameters it accepts and the results it returns. Its implementation may run as a native process, a WebAssembly module, or an in process built in capability supplied by N.O.R.E.
 
-    E["Neuron Runtime"] -. "executes" .-> B
-    E -. "executes" .-> C
+### Assembly
 
-    style A fill:#171717,stroke:#888,color:#fff
-    style B fill:#171717,stroke:#666,color:#fff
-    style C fill:#171717,stroke:#666,color:#fff
-    style D fill:#171717,stroke:#888,color:#fff
-    style E fill:#252525,stroke:#aaa,color:#fff
+An Assembly defines the capabilities in a system and the relationships between them. Bindings connect inputs to values produced by other capabilities. Conditions can govern execution. Dependencies are derived from the data references in the composition.
+
+An Assembly is the composition. It is not the implementation of the capabilities it connects.
+
+### Capability Runtime
+
+A Capability Runtime provides the machinery needed to execute a capability. Neuron keeps this hosting boundary separate from the logical Assembly. Process and WebAssembly execution are supported today.
+
+### N.O.R.E.
+
+N.O.R.E. is the Neuron Operational Runtime Engine. It plans and operates registered Assemblies, schedules capability execution, manages runtime lifecycles and coordinates the execution boundaries.
+
+## How it fits together
+
+<p align="center">
+  <img src="./assets/concept-model.svg" width="100%" alt="Neuron conceptual model showing capability runtimes, independent execution, Assemblies, larger applications and the Neuron Runtime." />
+</p>
+
+The Capability Runtime makes an executable capability available. That capability can run independently or become part of an Assembly. The Assembly expresses how capabilities work together and can itself become part of a larger application. The Neuron Runtime executes both independent capabilities and registered Assemblies.
+
+## Composition is explicit
+
+An Assembly is authored as a typed definition or as canonical YAML. TypeScript and YAML are the first class authoring surfaces today. Other languages can participate by producing the canonical Assembly manifest.
+
+The TypeScript SDK makes data relationships visible in the authoring code. A capability that reads a prior result depends on that capability. Two capabilities that read the same earlier result can execute as independent branches. A later capability that consumes both results creates the join.
+
+<p align="center">
+  <img src="./assets/assembly-composition.svg" width="100%" alt="TypeScript Assembly authoring beside the derived execution graph, with parallel risk and stock branches joining at dispatch." />
+</p>
+
+A minimal TypeScript definition uses the published `@neuronruntime/sdk` package:
+
+```ts
+import { Assembly, Capability, string } from "@neuronruntime/sdk";
+
+const sayHello = Capability("say-hello")
+  .runtime({ name: "neuron:core:set" })
+  .paramsSchema<{ message: string }>()
+  .resultSchema({ message: string() });
+
+const manifest = Assembly()
+  .paramsSchema<{ message: string }>()
+  .resultSchema({ message: string() })
+  .withParams((input) =>
+    sayHello.withParams({ message: input.message })
+  )
+  .result({
+    message: sayHello.result.message,
+  })
+  .toManifest();
+
+export default manifest;
 ```
 
-## Core Concepts
+The project configuration owns Assembly identity such as its name and version. The Assembly source defines the composition and exports its manifest.
 
-- **Capability Runtime** — A packaged unit of functionality that can be executed by Neuron.
-- **Assembly** — A composition of capabilities and their relationships, defining how they work together.
-- **Neuron Runtime** — The execution layer for Capability Runtimes and Assemblies.
+## Execution boundaries
 
-## Designed for Flexibility
+The Assembly does not need to know where a capability runs. N.O.R.E. dispatches work through the selected Capability Runtime host.
 
-Neuron is designed to support components built with different languages and execution environments, without requiring an entire application to use the same technology.
+<p align="center">
+  <img src="./assets/runtime-hosts.svg" width="100%" alt="N.O.R.E. scheduling capability executions through native process and WebAssembly WASI hosts." />
+</p>
 
-## Explore Neuron
+**Process hosting** runs an external capability as an operating system process and communicates through the Neuron capability runtime protocol.
 
-- **Source code:** [neuron-runtime/neuron](https://github.com/neuron-runtime/neuron)
-- **Issues:** [Report a problem or follow development](https://github.com/neuron-runtime/neuron/issues)
+**WebAssembly hosting** runs a WASI module inside the embedded WebAssembly runtime.
+
+The `container` and `remote` runtime types are described in the module design as planned capabilities. They are not presented here as shipped hosting options.
+
+## Build, register and run
+
+Neuron has one user facing Go CLI, named `neuron`. It builds project sources, compiles the canonical Assembly representation, resolves capability runtime requirements, freezes the selected versions and registers the result with N.O.R.E.
+
+<p align="center">
+  <img src="./assets/build-execution.svg" width="100%" alt="Neuron Go CLI build and execution lifecycle, from TypeScript or YAML authoring through manifest, compilation, resolution, version freezing, registration, foreground runtime and synchronous execution." />
+</p>
+
+Install the Go based `neuron` executable from the [release page](https://github.com/neuron-runtime/neuron/releases), then clone the source repository and prepare its TypeScript SDK dependencies before running the shipped example:
+
+```bash
+git clone https://github.com/neuron-runtime/neuron.git
+cd neuron
+pnpm install
+pnpm build:sdk
+cd examples/hello
+neuron
+```
+
+The bare `neuron` command performs the project build and registration, then starts the foreground project runtime. For TypeScript projects, it discovers and invokes the SDK builder as part of that build pipeline. Keep that terminal open. In another terminal, from the same project directory, execute the Assembly:
+
+```bash
+cd neuron/examples/hello
+neuron run --params '{"name":"World"}'
+```
+
+`neuron run` sends a synchronous execution request and prints the Assembly result. It does not stream execution events or return an execution handle. The advanced `neuron instance` commands provide execution inspection, signal delivery and cancellation.
+
+Use `neuron build` when the goal is to build and register without leaving the foreground project runtime running.
+
+## One build command
+
+The Go based `neuron` CLI owns the project build lifecycle. It detects the configured authoring language and selects the corresponding builder. For TypeScript projects, the Go builder locates the SDK build executable in the project's `node_modules/.bin` directory, then falls back to the system `PATH`. It invokes that builder internally and loads the generated manifest.
+
+The build package applies the Assembly identity from project configuration, canonicalizes and persists the manifest, then continues through compilation, Capability Runtime resolution, version freezing and registration with N.O.R.E. Developers use `neuron build`; they do not run or manage a separate `neuron-sdk` command.
+
+Install the project dependencies before building a TypeScript project:
+
+```bash
+pnpm install
+neuron build
+```
+
+The TypeScript SDK remains the authoring API used in `assembly.ts`. Its build executable is an internal implementation detail of the Go CLI, not another project workflow.
+
+## Modules and version resolution
+
+Neuron separates the logical capability from the runtime package that implements it.
+
+**Built in modules** run in process inside N.O.R.E. They are always available and are not downloaded or installed.
+
+**External modules** are packaged Capability Runtimes. The CLI resolves their requirements against configured registries, verifies the package, installs it into the local immutable store and freezes the exact selected version into the build record.
+
+The current registry implementations are `github` and `local`. Version constraints use semantic versioning. A compatible installed version can satisfy a pinned requirement without another download. A floating requirement consults the registry to discover the current best match.
+
+The package manifest describes the module identity, runtime type, entry point, protocol, capabilities and platform artifacts. A declared digest is checked during installation. The module store is separate from the Assembly definition and from the runtime that executes it.
+
+## Waiting and signals
+
+A capability can complete in one invocation or, when the feature is enabled, suspend while waiting for a signal or timer. A later delivery resumes the same logical operation.
+
+<p align="center">
+  <img src="./assets/waiting-signals.svg" width="100%" alt="Neuron feature gated wait and resume lifecycle showing a signal or timer delivery, a stable logical operation ID and a new attempt ID." />
+</p>
+
+Durable instances reconcile ready dispatch intents, elapsed timer waits and execution deadlines. A resumed or retried invocation receives a fresh attempt ID while retaining its logical operation ID. Signal delivery IDs provide an idempotency boundary.
+
+This is at least once delivery. It is not a guarantee of exactly once external side effects. Capability implementations must use the logical operation ID and delivery ID when deduplicating work.
+
+Waiting and signal resume are additive and feature gated. Non durable instances remain event driven.
+
+## Documentation
+
+The documentation is organized around the implementation and the interfaces used to work with Neuron.
+
+**Getting started**
+
+[Installation and platform support](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/INSTALLATION.md)
+
+[First Assembly walkthrough](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/GETTING_STARTED.md)
+
+**Architecture and composition**
+
+[Architecture and execution semantics](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/ARCHITECTURE.md)
+
+[Assemblies and Capability Runtimes](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/MODULES.md)
+
+[Built in capability contracts](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/docs/BUILTINS.md)
+
+**Developer interfaces**
+
+[TypeScript SDK source and guide](https://github.com/neuron-runtime/neuron/tree/fix/sdk-runtime-durability-hardening/packages/assembly-sdks/typescript)
+
+[Go CLI reference](https://github.com/neuron-runtime/neuron/blob/fix/sdk-runtime-durability-hardening/application/README.md)
+
+[Go capability runtime SDK](https://github.com/neuron-runtime/neuron/tree/fix/sdk-runtime-durability-hardening/packages/executor-sdks/golang)
+
+[.NET capability runtime SDK](https://github.com/neuron-runtime/neuron/tree/fix/sdk-runtime-durability-hardening/packages/executor-sdks/dotnet)
+
+[Documentation site source](https://github.com/neuron-runtime/docs)
+
+## Project status
+
+Neuron is under active development. The core model for authoring, manifest validation, compilation, dependency resolution, version freezing, project runtimes and the current process and WebAssembly hosting boundaries is implemented and exercised by the repository test suite.
+
+The public surface continues to evolve. Waiting and signal resume are feature gated. Container and remote hosting remain planned. Check the source repository and release notes for the current state of each capability.
+
+<p align="center">
+  <a href="https://github.com/neuron-runtime/neuron"><img src="./assets/buttons/source.svg" height="44" alt="Source repository" /></a>
+  <a href="https://github.com/neuron-runtime/docs"><img src="./assets/buttons/docs.svg" height="44" alt="Documentation repository" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/releases"><img src="./assets/buttons/releases.svg" height="44" alt="Releases" /></a>
+  <a href="https://github.com/neuron-runtime/neuron/issues"><img src="./assets/buttons/issues.svg" height="44" alt="Issues" /></a>
+</p>
+
+<p align="center">
+  <sub>Neuron · Build. Connect. Run.</sub>
+</p>

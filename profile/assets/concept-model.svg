@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+<title id="title">Neuron composition and execution architecture</title>
+<desc id="desc">An architectural view of Neuron. Capability contracts are composed in an Assembly. N.O.R.E. operates the compiled Assembly and delegates capability execution to process or WebAssembly hosts.</desc>
+<defs>
+  <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1280" y2="0"><stop stop-color="#677482"/><stop offset=".48" stop-color="#F2F5F8"/><stop offset="1" stop-color="#8795A4"/><animateTransform attributeName="gradientTransform" type="translate" values="-1280 0;1280 0;-1280 0" dur="12s" repeatCount="indefinite"/></linearGradient>
+  <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#161B22"/><stop offset="1" stop-color="#0B0E12"/></linearGradient>
+  <style>
+    .kicker{font:700 11px Arial;letter-spacing:2.2px;fill:#8A96A3}
+    .head{font:700 21px Arial;fill:#F4F6F8}
+    .body{font:13px Arial;fill:#AFBAC5}
+    .small{font:11px Arial;fill:#7F8B98}
+    .mono{font:12px monospace;fill:#D7DEE6}
+    .rule{stroke:#424B55;stroke-width:1}
+    .connector{fill:none;stroke:#AAB5C0;stroke-width:1.8}
+    .purple{fill:#211A2B;stroke:#816B9C;stroke-width:1.5}
+    @media(prefers-reduced-motion:reduce){#silver animateTransform{display:none}}
+  </style>
+</defs>
+<rect width="1280" height="560" rx="20" fill="#050607" stroke="#343A42"/>
+<text x="42" y="48" class="kicker">NEURON / SYSTEM ARCHITECTURE</text>
+<text x="42" y="88" font-family="Arial" font-size="28" font-weight="700" fill="#F4F6F8">Composition is separate from execution.</text>
+<text x="42" y="117" class="body">The Assembly describes relationships. N.O.R.E. operates them through independent runtime hosts.</text>
+
+<text x="42" y="170" class="kicker">01  /  COMPOSITION MODEL</text>
+<rect x="42" y="190" width="1196" height="140" rx="12" fill="url(#panel)" stroke="#3D4650"/>
+<rect x="62" y="211" width="255" height="96" rx="8" fill="#111820" stroke="#667482"/>
+<text x="84" y="239" class="kicker">EXECUTABLE CONTRACT</text>
+<text x="84" y="270" class="head">Capability</text>
+<text x="84" y="291" class="small">Parameters · result · implementation</text>
+
+<path d="M317 259H365" class="connector"/>
+<path d="M358 252L366 259L358 266" fill="none" stroke="#AAB5C0" stroke-width="1.6"/>
+
+<rect x="366" y="211" width="500" height="96" rx="8" fill="#111820" stroke="#8A96A3"/>
+<text x="390" y="239" class="kicker">DECLARATIVE COMPOSITION</text>
+<text x="390" y="270" class="head">Assembly</text>
+<g transform="translate(610 232)">
+  <rect width="66" height="48" rx="5" fill="#1A2028" stroke="#6F7B88"/>
+  <rect x="79" width="66" height="48" rx="5" fill="#1A2028" stroke="#6F7B88"/>
+  <rect x="158" width="66" height="48" rx="5" fill="#1A2028" stroke="#6F7B88"/>
+  <path d="M66 24H79M145 24H158" stroke="#AAB5C0" stroke-width="1.4"/>
+  <path d="M12 16H54M12 25H46M12 34H51M91 16H133M91 25H125M91 34H130M170 16H212M170 25H204M170 34H209" stroke="#8793A0" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+<text x="390" y="292" class="small">Typed bindings · conditions · derived dependencies</text>
+
+<path d="M866 259H914" class="connector"/>
+<path d="M907 252L915 259L907 266" fill="none" stroke="#AAB5C0" stroke-width="1.6"/>
+
+<rect x="915" y="211" width="303" height="96" rx="8" fill="#111820" stroke="#667482"/>
+<text x="939" y="239" class="kicker">APPLICATION BOUNDARY</text>
+<text x="939" y="270" class="head">Larger system</text>
+<text x="939" y="292" class="small">Reusable Assemblies, composed as needed</text>
+
+<path d="M42 352H1238" stroke="url(#silver)" stroke-width="1.2" opacity=".65"/>
+<text x="42" y="380" class="kicker">02  /  EXECUTION MODEL</text>
+<rect x="42" y="400" width="1196" height="120" rx="12" fill="#0B0D10" stroke="#343A42"/>
+<rect x="62" y="421" width="332" height="78" rx="8" class="purple"/>
+<text x="84" y="449" class="kicker" fill="#B5A3CD">OPERATIONAL CONTROL PLANE</text>
+<text x="84" y="478" font-family="Arial" font-size="20" font-weight="700" fill="#F1ECF6">N.O.R.E.</text>
+<text x="185" y="478" class="small">Plans · schedules · manages lifecycle</text>
+
+<path d="M394 460H455" class="connector"/>
+<path d="M449 453L457 460L449 467" fill="none" stroke="#AAB5C0" stroke-width="1.6"/>
+
+<rect x="458" y="421" width="330" height="78" rx="8" fill="#111820" stroke="#667482"/>
+<text x="482" y="449" class="kicker">HOST SELECTION</text>
+<text x="482" y="478" class="head">Capability Runtime</text>
+<text x="660" y="478" class="small">Execution boundary</text>
+
+<path d="M788 460H850" class="connector"/>
+<path d="M844 453L852 460L844 467" fill="none" stroke="#AAB5C0" stroke-width="1.6"/>
+
+<rect x="853" y="421" width="365" height="78" rx="8" fill="#111820" stroke="#667482"/>
+<text x="877" y="449" class="kicker">IMPLEMENTATION HOSTS</text>
+<text x="877" y="478" class="head">Process</text>
+<text x="1012" y="478" class="small">and</text>
+<text x="1042" y="478" class="head">WASM / WASI</text>
+<text x="42" y="543" class="small">One logical composition model. Distinct implementation and hosting boundaries.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" role="img" aria-labelledby="title desc">
+<title id="title">Issues</title>
+<desc id="desc">Open Neuron issues.</desc>
+<defs>
+  <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0">
+    <stop stop-color="#68737E"/><stop offset=".5" stop-color="#E5EAF0"/><stop offset="1" stop-color="#68737E"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-260 0;260 0;-260 0" dur="9s" repeatCount="indefinite"/>
+  </linearGradient>
+  <style>.icon{fill:none;stroke:#C9D0D8;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}@media(prefers-reduced-motion:reduce){#edge animateTransform{display:none}}</style>
+</defs>
+<rect x="1" y="1" width="258" height="62" rx="8" fill="#0B0E12" stroke="#4B5661" stroke-width="1.2"/>
+<path d="M10 1H250" stroke="url(#edge)" stroke-width="1.5" opacity=".9"/>
+<g class="icon"><path d="M35 15C26 15 19 22 19 32S26 49 35 49S51 42 51 32S44 15 35 15Z"/><path d="M35 24V34M35 40V40.5"/></g>
+<path d="M70 16V48" stroke="#39434D" stroke-width="1"/>
+<text x="88" y="37" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.05" fill="#E6EAF0">ISSUES</text>
+<path d="M232 26L240 32L232 38" fill="none" stroke="#AEB8C2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="490" viewBox="0 0 1280 490" role="img" aria-labelledby="title desc">
+<title id="title">Neuron capability runtime host comparison</title>
+<desc id="desc">Neuron currently supports two capability execution hosts: native processes communicating through the Neuron JSON protocol, and WebAssembly modules hosted under WASI.</desc>
+<defs>
+  <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1280" y2="0"><stop stop-color="#71808E"/><stop offset=".5" stop-color="#F1F4F7"/><stop offset="1" stop-color="#8996A4"/><animateTransform attributeName="gradientTransform" type="translate" values="-1280 0;1280 0;-1280 0" dur="13s" repeatCount="indefinite"/></linearGradient>
+  <style>
+    .kicker{font:700 11px Arial;letter-spacing:2px;fill:#929EAA}
+    .head{font:700 22px Arial;fill:#F4F6F8}
+    .body{font:13px Arial;fill:#B0BAC4}
+    .small{font:11px Arial;fill:#85919D}
+    .mono{font:12px monospace;fill:#DCE2E8}
+    .outline{fill:#0A0C0F;stroke:#4B555F;stroke-width:1.5}
+    @media(prefers-reduced-motion:reduce){#silver animateTransform{display:none}}
+  </style>
+</defs>
+<rect width="1280" height="490" rx="20" fill="#050607" stroke="#343A42"/>
+<text x="40" y="45" class="kicker">CAPABILITY RUNTIME / HOSTING OPTIONS</text>
+<text x="40" y="84" font-family="Arial" font-size="27" font-weight="700" fill="#F4F6F8">Two execution hosts. One capability contract.</text>
+<text x="40" y="112" class="body">The Assembly stays independent of the process or module that implements a capability.</text>
+
+<rect x="40" y="154" width="580" height="278" rx="13" class="outline"/>
+<rect x="40" y="154" width="580" height="4" rx="2" fill="url(#silver)"/>
+<text x="72" y="194" class="kicker">HOST  /  01</text>
+<text x="72" y="235" class="head">Native process</text>
+<text x="72" y="266" class="body">An executable managed as an operating-system process.</text>
+<path d="M72 292H588" stroke="#303840"/>
+<rect x="72" y="315" width="516" height="79" rx="8" fill="#11161B" stroke="#444D57"/>
+<g transform="translate(94 337)" stroke="#BBC4CD" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0" y="0" width="34" height="30" rx="4"/>
+  <path d="M8 10L14 15L8 20M19 20H26"/>
+</g>
+<text x="148" y="347" class="kicker">PROCESS PROTOCOL</text>
+<text x="148" y="373" class="mono">neuron/capability-runtime-v1-json</text>
+<text x="72" y="416" class="small">stdin / stdout communication · external process lifecycle</text>
+
+<rect x="660" y="154" width="580" height="278" rx="13" class="outline"/>
+<rect x="660" y="154" width="580" height="4" rx="2" fill="url(#silver)"/>
+<text x="692" y="194" class="kicker">HOST  /  02</text>
+<text x="692" y="235" class="head">WebAssembly</text>
+<text x="692" y="266" class="body">A compiled module hosted inside the embedded WASI runtime.</text>
+<path d="M692 292H1208" stroke="#303840"/>
+<rect x="692" y="315" width="516" height="79" rx="8" fill="#11161B" stroke="#444D57"/>
+<g transform="translate(714 335)" stroke="#BBC4CD" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M17 0L32 8V25L17 34L2 25V8Z"/>
+  <path d="M2 8L17 17L32 8M17 17V34"/>
+</g>
+<text x="768" y="347" class="kicker">WASI MODULE</text>
+<text x="768" y="373" class="mono">wasm32-wasi</text>
+<text x="692" y="416" class="small">embedded runtime · module execution boundary</text>
+
+<text x="640" y="464" class="kicker" text-anchor="middle">HOSTING IS AN IMPLEMENTATION DETAIL, NOT AN ASSEMBLY DEPENDENCY</text>
+</svg>
