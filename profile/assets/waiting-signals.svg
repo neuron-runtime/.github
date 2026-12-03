@@ -1,51 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="t d">
-<title id="t">Durable waiting and signal resume lifecycle</title>
-<desc id="d">A feature-gated invocation can wait for a signal or timer and later resume under a new attempt ID while retaining the same logical operation ID. Delivery is at least once.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="title desc">
+<title id="title">Durable invocation and resume lifecycle</title>
+<desc id="desc">A capability invocation may suspend while waiting for a signal or timer. When resumed, it retains the same logical operation ID but receives a new attempt ID. Delivery is at least once.</desc>
 <defs>
-  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#090E15"/><stop offset="1" stop-color="#101D2B"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#687581"/><stop offset=".5" stop-color="#F3F6F8"/><stop offset="1" stop-color="#8794A1"/></linearGradient>
   <style>
-    .eyebrow{font:700 11px Arial;letter-spacing:1.8px;fill:#91A6BB}
-    .heading{font:700 18px Arial;fill:#F5F8FC}
-    .body{font:12px Arial;fill:#AAB9C9}
-    .mono{font:11px monospace;fill:#E0EAF4}
-    .edge{fill:none;stroke:#839BB2;stroke-width:2.2;stroke-linecap:round}
-    .packet{fill:none;stroke:#F7FBFF;stroke-width:2.8;stroke-dasharray:6 132;animation:flow 4.4s linear infinite}
-    @keyframes flow{to{stroke-dashoffset:-280}}
-    @media(prefers-reduced-motion:reduce){.packet{animation:none}}
+    .kicker{font:700 11px Arial;letter-spacing:1.9px;fill:#929DA8}
+    .head{font:700 18px Arial;fill:#F3F5F7}
+    .body{font:12px Arial;fill:#AAB4BE}
+    .mono{font:12px monospace;fill:#DDE3E9}
+    .line{stroke:#727E8A;stroke-width:2;fill:none}
+    .pulse{stroke:url(#silver);stroke-width:3;stroke-dasharray:7 128;fill:none;animation:travel 4.5s linear infinite}
+    @keyframes travel{to{stroke-dashoffset:-270}}
+    @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
   </style>
 </defs>
-<rect width="1280" height="500" rx="22" fill="url(#bg)" stroke="#293B4E"/>
-<text x="40" y="42" class="eyebrow">DURABLE EXECUTION / WAIT → RESUME</text>
-<text x="40" y="78" font-family="Arial" font-size="25" font-weight="700" fill="#F5F8FC">A resumed operation is a new attempt, not a new operation.</text>
+<rect width="1280" height="500" rx="20" fill="#101317" stroke="#353D46"/>
+<text x="40" y="44" class="kicker">DURABLE EXECUTION / WAIT AND RESUME</text>
+<text x="40" y="83" font-family="Arial" font-size="27" font-weight="700" fill="#F3F5F7">The operation remains. The attempt changes.</text>
+
+<path d="M142 206H1138" class="line"/>
+<path d="M142 206H1138" class="pulse"/>
 <g>
-  <rect x="42" y="138" width="194" height="112" rx="12" fill="#13283A" stroke="#4A8CB8" stroke-width="1.5"/>
-  <text x="139" y="177" class="heading" text-anchor="middle">Invocation</text>
-  <text x="139" y="205" class="mono" text-anchor="middle">attempt_03</text>
-  <text x="139" y="228" class="body" text-anchor="middle">running</text>
-  <rect x="322" y="138" width="218" height="112" rx="12" fill="#302719" stroke="#D79B4D" stroke-width="1.7"/>
-  <text x="431" y="177" class="heading" text-anchor="middle">Waiting</text>
-  <text x="431" y="205" class="body" text-anchor="middle">signal or timer</text>
-  <text x="431" y="228" class="eyebrow" text-anchor="middle" fill="#FFCA7E">SUSPENDED</text>
-  <rect x="694" y="138" width="218" height="112" rx="12" fill="#13283A" stroke="#4A8CB8" stroke-width="1.5"/>
-  <text x="803" y="177" class="heading" text-anchor="middle">Resume</text>
-  <text x="803" y="205" class="mono" text-anchor="middle">attempt_04</text>
-  <text x="803" y="228" class="body" text-anchor="middle">running again</text>
-  <rect x="1066" y="138" width="172" height="112" rx="12" fill="#102C28" stroke="#328D7D" stroke-width="1.5"/>
-  <text x="1152" y="177" class="heading" text-anchor="middle">Complete</text>
-  <text x="1152" y="205" class="body" text-anchor="middle">result committed</text>
-  <text x="1152" y="228" class="eyebrow" text-anchor="middle" fill="#75DDC6">DONE</text>
-  <path d="M236 194H322M540 194H694M912 194H1066" class="edge"/>
-  <path d="M236 194H322M540 194H694M912 194H1066" class="packet"/>
+  <circle cx="142" cy="206" r="7" fill="#DCE2E8"/>
+  <circle cx="470" cy="206" r="7" fill="#C5CDD5"/>
+  <circle cx="810" cy="206" r="7" fill="#C5CDD5"/>
+  <circle cx="1138" cy="206" r="7" fill="#F0F3F6"/>
+  <rect x="52" y="126" width="180" height="64" rx="8" fill="#151B22" stroke="#636E79"/>
+  <text x="72" y="153" class="kicker">01 / INVOCATION</text>
+  <text x="72" y="176" class="mono">attempt_03</text>
+  <rect x="365" y="126" width="210" height="64" rx="8" fill="#1A1521" stroke="#77628B" stroke-width="1.5"/>
+  <text x="385" y="153" class="kicker" fill="#B9A7CC">02 / SUSPENDED</text>
+  <text x="385" y="176" class="head">Waiting</text>
+  <rect x="700" y="126" width="220" height="64" rx="8" fill="#151B22" stroke="#636E79"/>
+  <text x="720" y="153" class="kicker">03 / RESUMED</text>
+  <text x="720" y="176" class="mono">attempt_04</text>
+  <rect x="1048" y="126" width="180" height="64" rx="8" fill="#151B22" stroke="#87929D"/>
+  <text x="1068" y="153" class="kicker">04 / COMPLETE</text>
+  <text x="1068" y="176" class="head">Result</text>
 </g>
-<rect x="342" y="288" width="178" height="62" rx="9" fill="#171F29" stroke="#765B32"/>
-<text x="431" y="313" class="body" text-anchor="middle">Signal delivery</text>
-<text x="431" y="334" class="body" text-anchor="middle">or timer expiry</text>
-<path d="M431 288V250" stroke="#D79B4D" stroke-width="1.7" stroke-dasharray="5 5"/>
-<rect x="630" y="288" width="372" height="90" rx="10" fill="#111B27" stroke="#344A60"/>
-<text x="654" y="316" class="eyebrow">IDENTITY ACROSS THE LIFECYCLE</text>
-<text x="654" y="344" class="mono">logical_operation_id  op_17  ·  stable</text>
-<text x="654" y="366" class="mono">attempt_id  attempt_03 → attempt_04</text>
-<rect x="42" y="408" width="1196" height="56" rx="9" fill="#111B27" stroke="#344A60"/>
-<circle cx="67" cy="436" r="5" fill="#FFBD69"/>
-<text x="86" y="440" class="body">Feature gated. Durable scheduling reconciles dispatch intents, timers and deadlines. Delivery is at least once, not exactly once.</text>
+
+<path d="M470 213V270" stroke="#8F7AA5" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="340" y="270" width="260" height="76" rx="8" fill="#141820" stroke="#5C5368"/>
+<text x="364" y="298" class="kicker" fill="#B9A7CC">RESUME CONDITION</text>
+<text x="364" y="325" class="head">Signal or timer</text>
+
+<rect x="700" y="270" width="528" height="104" rx="9" fill="#0D1116" stroke="#414A54"/>
+<text x="724" y="299" class="kicker">IDENTITY ACROSS ATTEMPTS</text>
+<text x="724" y="329" class="mono">logical_operation_id  op_17</text>
+<text x="1016" y="329" class="body">stable</text>
+<path d="M724 343H1202" stroke="#2E3740"/>
+<text x="724" y="363" class="mono">attempt_id  attempt_03  →  attempt_04</text>
+
+<rect x="40" y="414" width="1188" height="48" rx="7" fill="#0B0E12" stroke="#343D47"/>
+<text x="62" y="444" class="body">Feature gated. Durable scheduling reconciles dispatch intents, timers and deadlines. Delivery is at least once, not exactly once.</text>
 </svg>
